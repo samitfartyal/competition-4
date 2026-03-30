@@ -3,294 +3,426 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Optical Alignment</title>
+<title>Forma — Issue 07</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     color: #1a1a1a;
     min-height: 100vh;
-    padding: 72px 20px 88px;
+    padding: 0;
     position: relative;
     overflow-x: hidden;
+    background: #f8f7f4;
   }
 
   .bg-image {
     position: fixed;
     inset: 0;
-    z-index: -2;
+    z-index: 0;
     background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1920&q=80') center/cover no-repeat;
-    filter: blur(18px) brightness(1.05);
-    transform: scale(1.08);
-  }
-
-  body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background: rgba(255, 255, 255, 0.68);
-    z-index: -1;
+    filter: blur(22px) brightness(1.08) saturate(0.7);
+    transform: scale(1.1);
+    opacity: 0.45;
   }
 
   .page {
-    max-width: 680px;
-    margin: 0 auto;
     position: relative;
     z-index: 1;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 32px;
   }
 
-  .main-heading {
-    font-size: 42px;
-    font-weight: 200;
-    letter-spacing: -1px;
-    color: #0f0f0f;
-    text-align: center;
-    margin-left: 14px;
-    margin-bottom: 11px;
+  /* ── Masthead ── */
+  .masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 28px 0 20px;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    margin-bottom: 52px;
   }
 
-  .main-subtitle {
-    font-size: 14px;
-    color: #6a6a6a;
-    text-align: center;
-    margin-left: -8px;
-    letter-spacing: 1.5px;
+  .masthead-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 3px;
     text-transform: uppercase;
-    margin-bottom: 48px;
+    color: #0f0f0f;
   }
 
-  .rule {
-    width: 52px;
+  .masthead-meta {
+    font-size: 11px;
+    font-weight: 400;
+    color: #888;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    text-align: center;
+    margin-bottom: 64px;
+    padding: 0 12px;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 22px;
+    margin-left: 6px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 56px;
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+    color: #0a0a0a;
+    margin-left: 14px;
+    margin-bottom: 18px;
+  }
+
+  .hero-subtitle {
+    font-size: 15px;
+    font-weight: 300;
+    color: #666;
+    letter-spacing: 0.3px;
+    max-width: 420px;
+    margin: 0 auto;
+    margin-left: calc(50% - 210px - 6px);
+    line-height: 1.6;
+  }
+
+  .hero-rule {
+    width: 48px;
     height: 1px;
-    background: linear-gradient(90deg, transparent, #c0c0c0, transparent);
-    margin-left: calc(50% + 6px);
-    margin-bottom: 47px;
+    background: #bbb;
+    margin: 40px auto 0;
+    margin-left: calc(50% + 8px);
   }
 
-  .row {
+  /* ── Section number ── */
+  .section-num {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 11px;
+    font-style: italic;
+    color: #aaa;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── Two column editorial ── */
+  .editorial-row {
     display: flex;
     gap: 0;
-    justify-content: center;
-    margin-bottom: 41px;
+    margin-bottom: 56px;
+    margin-left: 18px;
   }
 
-  .col-left {
-    width: 310px;
-    padding-right: 28px;
+  .editorial-left {
+    flex: 1;
+    padding-right: 36px;
   }
 
-  .col-right {
-    width: 296px;
-    padding-left: 32px;
-    border-left: 1px solid #e8e8e8;
+  .editorial-right {
+    flex: 0 0 340px;
+    padding-left: 36px;
+    border-left: 1px solid rgba(0,0,0,0.07);
   }
 
-  .col-left h2,
-  .col-right h2 {
-    font-size: 16px;
-    font-weight: 600;
-    color: #1a1a1a;
-    margin-bottom: 10px;
-    letter-spacing: -0.1px;
+  .editorial-left h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: -0.3px;
+    color: #111;
+    margin-bottom: 16px;
+    line-height: 1.25;
   }
 
-  .col-left p {
-    font-size: 14px;
-    line-height: 1.72;
+  .editorial-left p {
+    font-size: 14.5px;
+    line-height: 1.78;
     color: #333;
+    margin-bottom: 14px;
   }
 
-  .col-right p {
-    font-size: 14px;
-    line-height: 1.68;
-    color: #3a3a3a;
+  .editorial-left p:first-of-type::first-letter {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 58px;
+    float: left;
+    line-height: 0.8;
+    padding-right: 10px;
+    padding-top: 6px;
+    color: #111;
+    font-weight: 400;
   }
 
-  .block-a {
-    max-width: 508px;
-    margin-left: 42px;
-    margin-bottom: 36px;
+  .editorial-right h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 18px;
+    font-weight: 400;
+    font-style: italic;
+    color: #222;
+    margin-bottom: 14px;
+    letter-spacing: -0.2px;
   }
 
-  .block-b {
-    max-width: 504px;
-    margin-left: 42px;
-    margin-bottom: 36px;
-  }
-
-  .block-a h2,
-  .block-b h2 {
-    font-size: 16px;
-    font-weight: 600;
-    color: #1a1a1a;
-    margin-bottom: 9px;
-  }
-
-  .block-a p {
-    font-size: 14px;
-    line-height: 1.7;
-    color: #333;
-  }
-
-  .block-b p {
-    font-size: 14px;
-    line-height: 1.7;
-    color: #353535;
-  }
-
-  .centered-para {
-    max-width: 480px;
-    padding-left: 98px;
-    padding-right: 102px;
-    margin-bottom: 44px;
-  }
-
-  .centered-para p {
-    font-size: 15px;
+  .editorial-right p {
+    font-size: 13.5px;
     line-height: 1.74;
+    color: #444;
+    margin-bottom: 12px;
+  }
+
+  /* ── Pull quote ── */
+  .pull-quote {
+    margin: 58px 0 54px;
+    padding: 0 0 0 28px;
+    margin-left: 56px;
+    border-left: 2px solid #1a1a1a;
+  }
+
+  .pull-quote blockquote {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 24px;
+    font-style: italic;
+    line-height: 1.5;
+    color: #1a1a1a;
+    letter-spacing: -0.2px;
+  }
+
+  .pull-quote cite {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #999;
+    margin-top: 16px;
+  }
+
+  /* ── Wide article blocks ── */
+  .article-block {
+    margin-bottom: 44px;
+    margin-left: 32px;
+  }
+
+  .article-block.alt {
+    margin-left: 48px;
+  }
+
+  .article-block h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: #111;
+    margin-bottom: 12px;
+    letter-spacing: -0.2px;
+  }
+
+  .article-block p {
+    font-size: 14.5px;
+    line-height: 1.76;
+    color: #333;
+    max-width: 560px;
+  }
+
+  .article-block.alt p {
+    max-width: 520px;
+  }
+
+  /* ── Centered paragraph with padding trick ── */
+  .centered-text {
+    max-width: 500px;
+    padding-left: 108px;
+    padding-right: 112px;
+    margin: 0 auto 48px;
+    margin-left: calc(50% - 250px - 4px);
+  }
+
+  .centered-text p {
+    font-size: 15px;
+    line-height: 1.8;
     color: #2a2a2a;
     text-align: left;
+    font-weight: 300;
   }
 
-  .aligned-section {
-    margin-left: 42px;
-    margin-bottom: 38px;
+  /* ── Stats row ── */
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 56px;
+    margin-left: 24px;
   }
 
-  .aligned-section .inner {
-    padding-left: 3px;
+  .stat-item {
+    text-align: center;
+    padding: 0 38px;
+    border-right: 1px solid rgba(0,0,0,0.07);
   }
 
-  .aligned-section h2 {
-    font-size: 16px;
-    font-weight: 600;
-    color: #1a1a1a;
-    margin-bottom: 10px;
+  .stat-item:last-child {
+    border-right: none;
   }
 
-  .aligned-section p {
-    font-size: 14px;
+  .stat-item .num {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 36px;
+    font-weight: 400;
+    color: #111;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-item .label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #999;
+  }
+
+  /* ── Final section ── */
+  .closing-section {
+    text-align: center;
+    padding: 48px 0 40px;
+    border-top: 1px solid rgba(0,0,0,0.06);
+    margin-left: 12px;
+  }
+
+  .closing-section h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 28px;
+    font-weight: 400;
+    font-style: italic;
+    color: #111;
+    margin-bottom: 16px;
+    letter-spacing: -0.3px;
+  }
+
+  .closing-section p {
+    font-size: 13.5px;
+    color: #777;
     line-height: 1.7;
-    color: #333;
-    max-width: 490px;
+    max-width: 440px;
+    margin: 0 auto;
+    font-weight: 300;
   }
 
-  .aligned-section .sub {
-    margin-left: 22px;
-    margin-top: 15px;
-    max-width: 448px;
-  }
-
-  .aligned-section .sub p {
-    font-size: 13px;
-    line-height: 1.65;
-    color: #555;
-  }
-
+  /* ── Buttons ── */
   .buttons {
     display: flex;
     justify-content: center;
-    gap: 16px;
-    margin-left: 14px;
-    margin-top: 50px;
-    margin-bottom: 54px;
+    gap: 14px;
+    margin-top: 36px;
+    margin-left: 8px;
   }
 
   .btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 13px 32px;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.8px;
+    padding: 14px 36px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
     text-transform: uppercase;
     border: none;
-    border-radius: 6px;
+    border-radius: 2px;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     position: relative;
     overflow: hidden;
   }
 
   .btn-primary {
-    background: #1a1a1a;
+    background: #0f0f0f;
     color: #ffffff;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
   }
 
   .btn-primary:hover {
-    background: #333333;
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
+    background: #2a2a2a;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
     transform: translateY(-2px);
   }
 
   .btn-primary:active {
     transform: translateY(0);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    box-shadow: none;
   }
 
   .btn-secondary {
     background: transparent;
     color: #1a1a1a;
-    border: 1px solid #d0d0d0;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    border: 1px solid #ccc;
   }
 
   .btn-secondary:hover {
-    border-color: #1a1a1a;
+    border-color: #0f0f0f;
     background: #0f0f0f;
-    color: #ffffff;
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+    color: #fff;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
     transform: translateY(-2px);
   }
 
   .btn-secondary:active {
     transform: translateY(0);
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    box-shadow: none;
   }
 
   .btn-ghost {
     background: transparent;
-    color: #6a6a6a;
-    padding: 13px 24px;
+    color: #888;
     border: none;
-    box-shadow: none;
+    padding: 14px 20px;
   }
 
   .btn-ghost:hover {
-    color: #1a1a1a;
-    background: rgba(0, 0, 0, 0.04);
+    color: #111;
     transform: translateY(-1px);
-  }
-
-  .btn-ghost:active {
-    transform: translateY(0);
   }
 
   .btn::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+    background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 50%);
     opacity: 0;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.35s ease;
   }
 
   .btn:hover::after {
     opacity: 1;
   }
 
-  .closing {
+  /* ── Footer ── */
+  .footer {
     text-align: center;
-    padding-left: 12px;
-    padding-right: 8px;
-    margin-top: 58px;
-    font-size: 12px;
-    color: #999;
-    letter-spacing: 0.3px;
+    padding: 28px 0 40px;
+    font-size: 10px;
+    color: #bbb;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 48px;
+  }
+
+  .footer span {
+    margin: 0 12px;
   }
 </style>
 </head>
@@ -298,53 +430,97 @@
   <div class="bg-image"></div>
   <div class="page">
 
-    <h1 class="main-heading">The Quiet Geometry</h1>
-    <p class="main-subtitle">Where perception meets imperfection</p>
+    <!-- Masthead -->
+    <header class="masthead">
+      <div class="masthead-title">Forma</div>
+      <div class="masthead-meta">Issue 07 &ensp;·&ensp; Spring 2026</div>
+    </header>
 
-    <div class="rule"></div>
+    <!-- Hero -->
+    <section class="hero">
+      <p class="hero-label">Cover Essay</p>
+      <h1>The Quiet<br>Geometry</h1>
+      <p class="hero-subtitle">On the invisible systems that hold design together — and the beauty of letting them bend.</p>
+      <div class="hero-rule"></div>
+    </section>
 
-    <div class="row">
-      <div class="col-left">
+    <!-- Editorial two-column -->
+    <section class="editorial-row">
+      <div class="editorial-left">
+        <p class="section-num">01</p>
         <h2>Form and Restraint</h2>
         <p>A well-composed page breathes through its negative space. The margins are not wasted — they are the silence between notes that gives the music its shape. Remove them and meaning collapses into noise.</p>
+        <p>This is the first lesson of the page: emptiness is not absence. It is structure. The designer who understands this will never fear white space, because they know it is working.</p>
       </div>
-      <div class="col-right">
-        <h2>The Measured Hand</h2>
-        <p>Precision has its limits. The designer who measures everything to the pixel will produce something correct but lifeless. The better path is calibrated intuition — knowing the rule well enough to bend it.</p>
+      <div class="editorial-right">
+        <h3>The Measured Hand</h3>
+        <p>Precision has its limits. The designer who measures everything to the pixel will produce something correct but lifeless.</p>
+        <p>The better path is calibrated intuition — knowing the rule well enough to bend it, and trusting the eye over the grid when the two disagree.</p>
+        <p>Design is not mathematics. It is rhetoric with geometry.</p>
       </div>
+    </section>
+
+    <!-- Pull quote -->
+    <div class="pull-quote">
+      <blockquote>The best grids are felt, never seen. They guide without constraining, suggest without demanding.</blockquote>
+      <cite>— Editorial, Issue 03</cite>
     </div>
 
-    <div class="block-a">
+    <!-- Article blocks -->
+    <section class="article-block">
+      <p class="section-num">02</p>
       <h2>Weight Without Volume</h2>
-      <p>Typrographic weight is not about boldness alone. A light typeface placed with confidence carries more authority than heavy text thrown carelessly onto the page. Restraint communicates mastery.</p>
-    </div>
+      <p>Typographic weight is not about boldness alone. A light typeface placed with confidence carries more authority than heavy text thrown carelessly onto the page. Restraint communicates mastery — the knowledge that you could say more, but chose not to.</p>
+    </section>
 
-    <div class="block-b">
+    <section class="article-block alt">
+      <p class="section-num">03</p>
       <h2>The Invisible Grid</h2>
-      <p>Every layout rests on a grid — whether the designer admits it or not. The question is never whether to use one, but how much to let it show. The best grids are felt, never seen.</p>
-    </div>
+      <p>Every layout rests on a grid — whether the designer admits it or not. The question is never whether to use one, but how much to let it show. A rigid grid produces order. A flexible one produces rhythm. The best designers use both.</p>
+    </section>
 
-    <div class="centered-para">
+    <!-- Centered paragraph (optical trick) -->
+    <div class="centered-text">
       <p>There is a moment in every design process where strict alignment gives way to something softer. The edges relax. Elements settle into positions that feel right rather than measure right. This is not laziness — it is fluency.</p>
     </div>
 
-    <div class="aligned-section">
-      <div class="inner">
-        <h2>Against the Machine</h2>
-        <p>Automated layout tools optimize for symmetry. They center, distribute, and align with mechanical certainty. But human vision is not mechanical — it compensates, adjusts, and prefers the slightly imperfect.</p>
-        <div class="sub">
-          <p>The eye does not want perfection. It wants intention.</p>
-        </div>
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat-item">
+        <div class="num">12</div>
+        <div class="label">Essays</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">48</div>
+        <div class="label">Pages</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">07</div>
+        <div class="label">Issue</div>
       </div>
     </div>
 
-    <div class="buttons">
-      <button class="btn btn-primary">Explore</button>
-      <button class="btn btn-secondary">Learn More</button>
-      <button class="btn btn-ghost">Dismiss</button>
-    </div>
+    <!-- Closing -->
+    <section class="closing-section">
+      <p class="section-num">Epilogue</p>
+      <h2>Against the Machine</h2>
+      <p>Automated layout tools optimize for symmetry. But human vision is not mechanical — it compensates, adjusts, and prefers the slightly imperfect. The eye does not want perfection. It wants intention.</p>
 
-    <p class="closing">Composed without a grid. Balanced without a ruler.</p>
+      <div class="buttons">
+        <button class="btn btn-primary">Subscribe</button>
+        <button class="btn btn-secondary">Read Issue</button>
+        <button class="btn btn-ghost">Archive</button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>Forma</span>
+      <span>·</span>
+      <span>Spring 2026</span>
+      <span>·</span>
+      <span>All Rights Reserved</span>
+    </footer>
 
   </div>
 </body>
